@@ -1,0 +1,15 @@
+id = "java-analyzer"
+name = "Java Analyzer"
+version = "0.1.0"
+schema_version = 1
+authors = ["mystery4f"]
+description = "Java language server and debugger backed by java-analyzer."
+repository = "https://github.com/mystery4f/zed-java-analyzer"
+
+[language_servers.java-analyzer]
+language = "Java"
+
+[debug_adapters.java-analyzer]
+schema_path = "debug_adapter_schemas/java-analyzer.json"
+
+[debug_locators.java-analyzer]

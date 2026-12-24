@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "Launch",
+      "properties": {
+        "request": {
+          "type": "string",
+          "enum": ["launch"],
+          "description": "Always \"launch\"."
+        },
+        "mainClass": {
+          "type": "string",
+          "description": "Fully qualified name of the class with the main method."
+        },
+        "projectRoot": {
+          "type": "string",
+          "description": "Project root used to load the project model. Defaults to cwd."
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Working directory of the debuggee JVM."
+        },
+        "args": {
+          "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
+          "description": "Program arguments, either one string or an array of strings."
+        },
+        "vmArgs": {
+          "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
+          "description": "JVM options, either one string or an array of strings."
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "null"] },
+          "description": "Environment variables for the debuggee JVM; null removes a variable."
+        },
+        "classPaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit class path. Skips resolving the class path from the project model."
+        },
+        "modulePaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit module path."
+        },
+        "sourcePaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Additional source roots for breakpoints."
+        },
+        "javaExec": {
+          "type": "string",
+          "description": "Path to the java executable. Defaults to the project JDK, then PATH."
+        },
+        "console": {
+          "type": "string",
+          "enum": ["internalConsole", "integratedTerminal", "externalTerminal"],
+          "description": "Where the debuggee runs. integratedTerminal/externalTerminal use runInTerminal."
+        },
+        "shortenCommandLine": {
+          "type": "string",
+          "enum": ["auto", "none", "jarmanifest", "argfile"],
+          "description": "How the class path is passed to java. Defaults to auto."
+        },
+        "jdkHome": {
+          "type": "string",
+          "description": "JDK home overriding the project JDK."
+        },
+        "mavenSettings": {
+          "type": "string",
+          "description": "Maven settings.xml to use instead of ~/.m2/settings.xml."
+        },
+        "mavenLocalRepository": {
+          "type": "string",
+          "description": "Maven local repository directory."
+        },
+        "mavenProfiles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Maven profiles to activate."
+        },
+        "stepFilters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Class name patterns to step over (full name, or one leading/trailing *)."
+        },
+        "skipSynthetics": {
+          "type": "boolean",
+          "description": "Keep stepping when a step lands in a synthetic method."
+        }
+      },
+      "required": ["request", "mainClass"]
+    },
+    {
+      "title": "Attach",
+      "properties": {
+        "request": {
+          "type": "string",
+          "enum": ["attach"],
+          "description": "Always \"attach\"."
+        },
+        "hostName": {
+          "type": "string",
+          "description": "Host of the JDWP listener. Defaults to localhost."
+        },
+        "port": {
+          "type": ["integer", "string"],
+          "description": "JDWP port of the target JVM."
+        },
+        "projectRoot": {
+          "type": "string",
+          "description": "Project root used to load the project model."
+        },
+        "sourcePaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Additional source roots for breakpoints."
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Connection timeout in milliseconds. Defaults to 10000."
+        },
+        "jdkHome": {
+          "type": "string",
+          "description": "JDK home used to find sources."
+        },
+        "stepFilters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Class name patterns to step over (full name, or one leading/trailing *)."
+        },
+        "skipSynthetics": {
+          "type": "boolean",
+          "description": "Keep stepping when a step lands in a synthetic method."
+        }
+      },
+      "required": ["request", "port"]
+    }
+  ]
+}
